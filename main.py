@@ -65,6 +65,10 @@ def self_test(dest=DEFAULT_DEST):
         errors.append("pick has leading/trailing whitespace")
     if "\n" in ENTRY:
         errors.append("pick is not one line")
+    if "\r" in ENTRY:
+        errors.append("pick contains a carriage return")
+    if data.endswith(b"\n") or data.endswith(b"\r"):
+        errors.append("pick ends with a newline (the gate counts it)")
     for must in ("userPassword", "apiKey", "invoiceTotal", "data2"):
         if must not in ENTRY:
             errors.append("pick lost a required element (%s)" % must)
